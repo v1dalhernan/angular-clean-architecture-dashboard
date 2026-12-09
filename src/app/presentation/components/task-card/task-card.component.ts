@@ -5,10 +5,9 @@ import { TaskPriority } from '../../../core/domain/entities/task-priority.enum';
 import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
 
 @Component({
-  selector: 'app-task-card',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-task-card',
+    imports: [CommonModule],
+    template: `
     <div class="task-card" [class.is-completed]="task.status === TaskStatus.COMPLETED">
       <div class="card-header">
         <span class="category-tag">{{ task.category }}</span>
@@ -49,7 +48,7 @@ import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .task-card {
       background: #ffffff;
       border: 1px solid #e5e7eb;
@@ -189,7 +188,7 @@ import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
         }
       }
     }
-  `],
+  `]
 })
 export class TaskCardComponent {
   readonly TaskStatus = TaskStatus;

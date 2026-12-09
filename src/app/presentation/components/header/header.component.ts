@@ -2,10 +2,9 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-header',
+    imports: [CommonModule],
+    template: `
     <header class="app-header">
       <div class="header-brand">
         <div class="brand-icon">⚡</div>
@@ -31,7 +30,7 @@ import { CommonModule } from '@angular/common';
       </div>
     </header>
   `,
-  styles: [`
+    styles: [`
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -131,7 +130,7 @@ import { CommonModule } from '@angular/common';
         }
       }
     }
-  `],
+  `]
 })
 export class HeaderComponent {
   @Output() search = new EventEmitter<string>();

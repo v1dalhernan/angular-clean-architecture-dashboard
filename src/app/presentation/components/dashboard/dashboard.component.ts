@@ -10,17 +10,16 @@ import { TaskFilterComponent } from '../task-filter/task-filter.component';
 import { TaskModalComponent } from '../task-modal/task-modal.component';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [
-    CommonModule,
-    HeaderComponent,
-    MetricsComponent,
-    TaskFilterComponent,
-    TaskCardComponent,
-    TaskModalComponent,
-  ],
-  template: `
+    selector: 'app-dashboard',
+    imports: [
+        CommonModule,
+        HeaderComponent,
+        MetricsComponent,
+        TaskFilterComponent,
+        TaskCardComponent,
+        TaskModalComponent,
+    ],
+    template: `
     <div class="dashboard-layout">
       <app-header
         (search)="onSearch($event)"
@@ -64,7 +63,7 @@ import { TaskModalComponent } from '../task-modal/task-modal.component';
       />
     </div>
   `,
-  styles: [`
+    styles: [`
     .dashboard-layout {
       min-height: 100vh;
       background: #f9fafb;
@@ -128,7 +127,7 @@ import { TaskModalComponent } from '../task-modal/task-modal.component';
         }
       }
     }
-  `],
+  `]
 })
 export class DashboardComponent {
   readonly store = inject(TaskStore);

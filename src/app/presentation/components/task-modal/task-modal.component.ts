@@ -5,10 +5,9 @@ import { TaskPriority } from '../../../core/domain/entities/task-priority.enum';
 import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
 
 @Component({
-  selector: 'app-task-modal',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  template: `
+    selector: 'app-task-modal',
+    imports: [CommonModule, ReactiveFormsModule],
+    template: `
     <div class="modal-backdrop" (click)="close.emit()">
       <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="modal-header">
@@ -78,7 +77,7 @@ import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -205,7 +204,7 @@ import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
         }
       }
     }
-  `],
+  `]
 })
 export class TaskModalComponent {
   readonly TaskPriority = TaskPriority;

@@ -3,10 +3,9 @@ import { CommonModule } from '@angular/common';
 import { TaskFilter } from '../../state/task.store';
 
 @Component({
-  selector: 'app-task-filter',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-task-filter',
+    imports: [CommonModule],
+    template: `
     <div class="filters-bar">
       <div class="filter-tabs">
         <button
@@ -44,7 +43,7 @@ import { TaskFilter } from '../../state/task.store';
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .filters-bar {
       display: flex;
       justify-content: space-between;
@@ -89,7 +88,7 @@ import { TaskFilter } from '../../state/task.store';
       font-size: 0.85rem;
       color: #6b7280;
     }
-  `],
+  `]
 })
 export class TaskFilterComponent {
   @Input({ required: true }) activeFilter!: TaskFilter;

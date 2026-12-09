@@ -3,10 +3,9 @@ import { CommonModule } from '@angular/common';
 import { TaskMetrics } from '../../../core/domain/entities/task.entity';
 
 @Component({
-  selector: 'app-metrics',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-metrics',
+    imports: [CommonModule],
+    template: `
     <div class="metrics-grid">
       <div class="metric-card total">
         <div class="metric-info">
@@ -51,7 +50,7 @@ import { TaskMetrics } from '../../../core/domain/entities/task.entity';
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -117,7 +116,7 @@ import { TaskMetrics } from '../../../core/domain/entities/task.entity';
         }
       }
     }
-  `],
+  `]
 })
 export class MetricsComponent {
   @Input({ required: true }) metrics!: TaskMetrics;
