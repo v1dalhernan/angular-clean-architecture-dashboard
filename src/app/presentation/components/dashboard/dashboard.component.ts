@@ -1,4 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 import { Task } from '../../../core/domain/entities/task.entity';
 import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
@@ -64,6 +69,7 @@ import { TaskModalComponent } from '../task-modal/task-modal.component';
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .dashboard-layout {

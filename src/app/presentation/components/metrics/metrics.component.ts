@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { TaskMetrics } from '../../../core/domain/entities/task.entity';
 
@@ -53,6 +53,7 @@ import { TaskMetrics } from '../../../core/domain/entities/task.entity';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .metrics-grid {

@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Task } from '../../../core/domain/entities/task.entity';
 import { TaskPriority } from '../../../core/domain/entities/task-priority.enum';
@@ -53,6 +59,7 @@ import { TaskStatus } from '../../../core/domain/entities/task-status.enum';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .task-card {
