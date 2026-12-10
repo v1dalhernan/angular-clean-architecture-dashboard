@@ -1,4 +1,5 @@
-import { of } from 'rxjs';
+import type { MockedObject } from 'vitest';
+import { firstValueFrom, of } from 'rxjs';
 import { Task } from '../entities/task.entity';
 import { TaskPriority } from '../entities/task-priority.enum';
 import { TaskStatus } from '../entities/task-status.enum';
@@ -7,7 +8,7 @@ import { GetTasksUseCase } from './get-tasks.usecase';
 
 describe('GetTasksUseCase', () => {
   let useCase: GetTasksUseCase;
-  let mockRepository: jasmine.SpyObj<TaskRepository>;
+  let mockRepository: MockedObject<TaskRepository>;
 
   const mockTasks: Task[] = [
     {
@@ -24,18 +25,23 @@ describe('GetTasksUseCase', () => {
   ];
 
   beforeEach(() => {
-    mockRepository = jasmine.createSpyObj('TaskRepository', ['getTasks']);
+    mockRepository = {
+      getTasks: vi.fn(),
+      getTaskById: vi.fn(),
+      createTask: vi.fn(),
+      updateTask: vi.fn(),
+      deleteTask: vi.fn(),
+    };
     useCase = new GetTasksUseCase(mockRepository);
   });
 
-  it('should return tasks from the repository', (done) => {
-    mockRepository.getTasks.and.returnValue(of(mockTasks));
+  it('should return tasks from the repository', async () => {
+    mockRepository.getTasks.mockReturnValue(of(mockTasks));
 
-    useCase.execute().subscribe((tasks) => {
-      expect(tasks.length).toBe(1);
-      expect(tasks[0].title).toBe('Angular Signals Showcase');
-      expect(mockRepository.getTasks).toHaveBeenCalledTimes(1);
-      done();
-    });
+    const tasks = await firstValueFrom(useCase.execute());
+
+    expect(tasks.length).toBe(1);
+    expect(tasks[0].title).toBe('Angular Signals Showcase');
+    expect(mockRepository.getTasks).toHaveBeenCalledTimes(1);
   });
 });
