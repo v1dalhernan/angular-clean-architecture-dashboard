@@ -1,11 +1,10 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+
 import { TaskMetrics } from '../../../core/domain/entities/task.entity';
 
 @Component({
   selector: 'app-metrics',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <div class="metrics-grid">
       <div class="metric-card total">
@@ -46,78 +45,84 @@ import { TaskMetrics } from '../../../core/domain/entities/task.entity';
           <span class="value">{{ metrics.completionRate }}%</span>
         </div>
         <div class="progress-container">
-          <div class="progress-bar" [style.width.%]="metrics.completionRate"></div>
+          <div
+            class="progress-bar"
+            [style.width.%]="metrics.completionRate"
+          ></div>
         </div>
       </div>
     </div>
   `,
-  styles: [`
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: [
+    `
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
 
-    .metric-card {
-      background: #ffffff;
-      padding: 1.25rem;
-      border-radius: 14px;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-
-      .metric-info {
+      .metric-card {
+        background: #ffffff;
+        padding: 1.25rem;
+        border-radius: 14px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
         display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
 
-        .label {
-          font-size: 0.775rem;
-          font-weight: 600;
-          color: #6b7280;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
+        .metric-info {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          .label {
+            font-size: 0.775rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+          }
+
+          .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+          }
         }
 
-        .value {
-          font-size: 1.75rem;
-          font-weight: 700;
-          color: #111827;
+        .icon {
+          font-size: 1.5rem;
+          opacity: 0.85;
         }
-      }
 
-      .icon {
-        font-size: 1.5rem;
-        opacity: 0.85;
-      }
+        &.rate {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
 
-      &.rate {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
+          .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            margin-top: 0.5rem;
+            overflow: hidden;
 
-        .progress-container {
-          width: 100%;
-          height: 6px;
-          background: #f3f4f6;
-          border-radius: 9999px;
-          margin-top: 0.5rem;
-          overflow: hidden;
-
-          .progress-bar {
-            height: 100%;
-            background: #10b981;
-            transition: width 0.4s ease;
+            .progress-bar {
+              height: 100%;
+              background: #10b981;
+              transition: width 0.4s ease;
+            }
           }
         }
       }
-    }
-  `],
+    `,
+  ],
 })
 export class MetricsComponent {
   @Input({ required: true }) metrics!: TaskMetrics;
